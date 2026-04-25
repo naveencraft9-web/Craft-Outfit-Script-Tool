@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Naveen By Craft Script Tools</title>
+
+<style>
+body {
+    margin: 0;
+    padding: 0;
+    background: black;
+    font-family: monospace;
+    color: #0f0;
+    text-align: center;
+}
+
+/* RGB Glow Animation */
+@keyframes rgbGlow {
+    0% { box-shadow: 0 0 10px red; }
+    33% { box-shadow: 0 0 15px blue; }
+    66% { box-shadow: 0 0 15px green; }
+    100% { box-shadow: 0 0 10px red; }
+}
+
+.container {
+    margin-top: 80px;
+    padding: 20px;
+}
+
+h1 {
+    color: cyan;
+    text-shadow: 0 0 10px red, 0 0 20px blue, 0 0 30px green;
+}
+
+.upload-box {
+    border: 2px dashed #0f0;
+    padding: 40px;
+    margin: 20px auto;
+    width: 300px;
+    animation: rgbGlow 2s infinite;
+}
+
+input[type="file"] {
+    color: white;
+}
+
+button {
+    margin-top: 15px;
+    padding: 10px 20px;
+    background: black;
+    border: 1px solid cyan;
+    color: cyan;
+    cursor: pointer;
+    animation: rgbGlow 2s infinite;
+}
+
+button:hover {
+    background: cyan;
+    color: black;
+}
+
+#fileName {
+    margin-top: 15px;
+    color: yellow;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+    <h1>⚡ Naveen By Craft Script Tools ⚡</h1>
+
+```
+<div class="upload-box">
+    <input type="file" id="fileInput" accept=".zip">
+    <br>
+    <button onclick="handleFile()">Upload & Generate Download</button>
+</div>
+
+<p id="fileName"></p>
+<a id="downloadLink" style="display:none;">
+    <button>Download ZIP</button>
+</a>
+```
+
+</div>
+
+<script>
+function handleFile() {
+    const fileInput = document.getElementById("fileInput");
+    const file = fileInput.files[0];
+
+    if (!file) {
+        alert("Please select a ZIP file!");
+        return;
+    }
+
+    document.getElementById("fileName").innerText = "Selected: " + file.name;
+
+    // Create download link
+    const url = URL.createObjectURL(file);
+    const downloadLink = document.getElementById("downloadLink");
+
+    downloadLink.href = url;
+    downloadLink.download = file.name;
+    downloadLink.style.display = "inline-block";
+}
+</script>
+
+</body>
+</html>
